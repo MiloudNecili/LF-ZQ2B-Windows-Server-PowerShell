@@ -21,7 +21,7 @@ Set-ADUser -Identity "Administrator" -UserPrincipalName "administrator@test.suff
 
 Die Überprüfung mit `Get-ADForest` und `Get-ADUser` bestätigte `test.suffix` sowie `administrator@test.suffix`. Die Konfiguration wurde außerdem in den Kontoeigenschaften sichtbar.
 
-![UPN-Suffix des Administrators](22-upn-suffix.png)
+![UPN-Suffix des Administrators](../images/22-upn-suffix.png)
 
 ## 2. Anmeldung mit alternativem UPN
 
@@ -35,7 +35,7 @@ Nach dem Neustart wurde die Anmeldung mit `administrator@test.suffix` erfolgreic
 
 In **Active Directory-Domänen und -Vertrauensstellungen** wurde unter **gfnlab.test → Eigenschaften → Vertrauensstellungen → it.pro → Eigenschaften → Namenssuffixrouting** die Liste aktualisiert. Das Suffix `test.suffix` ist als **Aktiviert** ausgewiesen.
 
-![Aktiviertes Namenssuffixrouting](22-upn-suffixrouting.png)
+![Aktiviertes Namenssuffixrouting](../images/22-upn-suffixrouting.png)
 
 ## 4. Zugriff auf die andere Gesamtstruktur testen
 
@@ -49,7 +49,7 @@ Im Datei-Explorer wurde folgende Adresse geöffnet:
 
 Der Zugriff gelang. Die Freigaben `Freigabe`, `NETLOGON` und `SYSVOL` wurden angezeigt.
 
-![Erfolgreicher Zugriff auf Server1](22-upn-server1-zugriff.png)
+![Erfolgreicher Zugriff auf Server1](../images/22-upn-server1-zugriff.png)
 
 ## Ergebnis
 
@@ -61,4 +61,4 @@ Die Aufgabe wurde erfolgreich abgeschlossen:
 - Das Namenssuffixrouting zu `gfnlab.test` ist aktiviert.
 - Der Zugriff von Server3 auf die Freigaben von Server1 war erfolgreich.
 
-**Hinweis:** Die drei referenzierten Screenshots müssen zusammen mit dieser Markdown-Datei abgelegt werden, damit die Bilder in der Vorschau erscheinen.
+**Hinweis:** Die Markdown-Datei liegt in `docs/`, die drei Screenshots liegen in `images/` im Repository-Hauptverzeichnis.
