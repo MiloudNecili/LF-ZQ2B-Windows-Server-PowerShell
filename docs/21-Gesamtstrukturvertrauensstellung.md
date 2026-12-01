@@ -1,7 +1,5 @@
 # Gesamtstrukturvertrauensstellung zwischen gfnlab.test und it.pro
 
-## Übung 22.1.2a
-
 **Systeme:** DC und Server1 (`gfnlab.test`), Server2 (`sub.gfnlab.test`), Server3 (`it.pro`).
 
 ## Neue Gesamtstruktur

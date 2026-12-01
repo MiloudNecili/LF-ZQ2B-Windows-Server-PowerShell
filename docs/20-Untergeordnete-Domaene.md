@@ -1,7 +1,5 @@
 # Untergeordnete Domäne und Vertrauensstellungen
 
-## Übung 22.1.1
-
 **Umgebung:** `gfnlab.test` mit DC und Server1; Server2 als Domänencontroller der neuen untergeordneten Domäne.
 
 ## Untergeordnete Domäne einrichten

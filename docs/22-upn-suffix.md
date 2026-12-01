@@ -1,4 +1,4 @@
-# Übung 22.1.2b – Alternatives UPN-Suffix
+# Alternatives UPN-Suffix
 
 ## Ziel
 In der Gesamtstruktur `it.pro` wird das alternative UPN-Suffix `test.suffix` eingerichtet. Anschließend werden die Anmeldung mit dem neuen UPN und das Namenssuffixrouting zur Gesamtstruktur `gfnlab.test` geprüft.

@@ -1,7 +1,5 @@
 # Active Directory-Snapshot und Benutzervergleich
 
-## Aufgabe 21.1
-
 **Umgebung:** DC (`gfnlab.test`), Server1 eingeschaltet  
 **Benutzer:** Karl Klammer (`kk`)
 

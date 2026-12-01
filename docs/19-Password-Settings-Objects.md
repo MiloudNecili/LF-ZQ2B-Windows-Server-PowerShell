@@ -1,7 +1,5 @@
 # Password Settings Objects
 
-## Aufgabe 21.4
-
 **Umgebung:** Domäne `gfnlab.test`; Konfiguration auf DC über das Active Directory-Verwaltungscenter (ADAC).
 
 ## Konfiguration

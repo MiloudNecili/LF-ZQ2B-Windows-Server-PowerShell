@@ -1,7 +1,5 @@
 # Active Directory-Papierkorb
 
-## Aufgabe 21.2.3
-
 **Systeme:** DC, Server1  
 **Werkzeug:** Active Directory-Verwaltungscenter
 
