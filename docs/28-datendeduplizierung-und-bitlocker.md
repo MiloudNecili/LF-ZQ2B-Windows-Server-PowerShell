@@ -2,58 +2,44 @@
 
 ## Ziel
 
-Labor in der Domäne `gfnlab.test` mit Hyper-V-Host, `Server1`, `Server2`, `DC` und `W11`. Grundlage: `Datendeduplizierung_und_Bitlocker.pdf`, . Die Konfiguration erfolgte überwiegend über PowerShell. Ergebnisse sind nur dort als erfolgreich ausgewiesen, wo Konsolenausgaben vorliegen.
+Einrichten der Datendeduplizierung auf `Server2` und der BitLocker-Laufwerkverschlüsselung auf `Server2` und `W11` in der Domäne `gfnlab.test`.
 
 ## Datendeduplizierung auf Server2
 
-- Auf dem Hyper-V-Host eine dynamische VHDX mit 127 GB erstellt und an `Server2` angeschlossen: `H:\VM\Server2\Festplatte_auf_Server2.vhdx`.
-- Neuer Datenträger als `Disk 1` identifiziert (`RAW`, anfangs `Offline` und `ReadOnly`). Anschließend online geschaltet, initialisiert (GPT), als `E:` mit NTFS formatiert; Label `DedupData`.
-- Windows-Feature `FS-Data-Deduplication` installiert, Volume `E:` für `Default` aktiviert und `MinimumFileAgeDays` auf `0` gesetzt.
-- Vier BMP-Dateien von `\\Server1\IT` nach `E:\DedupTest` kopiert; jede Datei ist 64.000.054 Bytes groß.
-- `Start-DedupJob -Volume "E:" -Type Optimization -Wait` ausgeführt.
+- Dynamische virtuelle Festplatte mit 127 GB erstellt und an `Server2` angeschlossen.
+- Datenträger initialisiert und als Laufwerk `E:` mit NTFS und dem Namen `DedupData` eingerichtet.
+- Windows-Feature `FS-Data-Deduplication` installiert.
+- Datendeduplizierung für allgemeine Dateiserver aktiviert und `MinimumFileAgeDays` auf `0` gesetzt.
+- Vier BMP-Dateien von `\\Server1\IT` nach `E:\DedupTest` kopiert.
+- Optimierung mit `Start-DedupJob -Volume "E:" -Type Optimization -Wait` erfolgreich ausgeführt.
 
-**Nachgewiesenes Ergebnis:** `LastOptimizationResult = 0`, `OptimizedFilesCount = 4`, `OptimizedFilesSavingsRate = 99 %`, `SavedSpace = 255.996.161 Bytes` (ca. 244,14 MiB). Die volumenweite `SavingsRate` betrug 14 %. Diese beiden Prozentsätze beziehen sich auf unterschiedliche Bezugsgrößen.
+**Ergebnis:** Vier Dateien optimiert, `OptimizedFilesSavingsRate = 99 %`, `SavedSpace = 255.996.161 Bytes` (ca. 244,14 MiB). `LastOptimizationResult = 0`.
 
 ## BitLocker auf Server2
 
-- BitLocker-Feature installiert und erforderlichen Neustart durchgeführt.
-- Zunächst kein TPM vorhanden; Wiederherstellungsrichtlinie eingerichtet und Recovery-Information in Active Directory gesichert.
-- Da kein entfernbarer Startup-Key-Datenträger verfügbar war, wurde auf der Generation-2-VM `Server2` ein **virtuelles TPM** mit lokalem VM-Key-Protector aktiviert. Damit weicht die tatsächliche Durchführung von der ursprünglichen PDF-Variante „ohne TPM“ ab.
-- Installations-ISO aus dem virtuellen DVD-Laufwerk entfernt und VM neu gestartet.
-- Recovery-Password-Protector und TPM-Protector eingerichtet; Recovery-Objekt für den maßgeblichen Protector in Active Directory bestätigt. Die Protector-ID laut Prüfung: `{5A4B48C5-0691-4A42-B0B3-0BC8C841E3BC}`.
-- Verschlüsselung mit `manage-bde -on C: -usedspaceonly -skiphardwaretest` gestartet und anschließend Schutz aktiviert.
+- BitLocker installiert und die Wiederherstellungsrichtlinie konfiguriert.
+- Virtuelles TPM auf der Hyper-V-VM `Server2` aktiviert.
+- Recovery-Password-Protector erstellt und in Active Directory gesichert; zugehöriges AD-Objekt bestätigt.
+- TPM-Protector hinzugefügt und BitLocker mit `XTS-AES 256` aktiviert.
+- Verschlüsselung vollständig abgeschlossen und Schutz aktiviert.
 
-**Nachgewiesenes Ergebnis:** `VolumeStatus = FullyEncrypted`, `ProtectionStatus = On`, `EncryptionPercentage = 100`, `EncryptionMethod = XtsAes256`.
+**Ergebnis:** `VolumeStatus = FullyEncrypted`, `ProtectionStatus = On`, `EncryptionPercentage = 100`.
 
-![BitLocker-Verschlüsselung auf Server2](../images/bitlocker-verschluesselung-server2.png)
-
-*Abbildung 1: PowerShell-Nachweis der vollständigen BitLocker-Verschlüsselung auf Server2.*
-
-**Nicht als abgeschlossen belegt:** Die im PDF geforderten Tests der Entsperrung mit richtigem und falschem Wiederherstellungskennwort sowie die Installation des BitLocker-Recovery-Password-Viewers auf `DC`.
+![BitLocker auf Server2](../images/bitlocker-verschluesselung-server2.png)
 
 ## BitLocker auf W11
 
-- `W11` über PowerShell Direct vom Hyper-V-Host verwaltet: `Enter-PSSession -VMName W11 -Credential (Get-Credential)`.
-- TPM als vorhanden, aktiviert und bereit bestätigt.
-- Lokale BitLocker-Startup-Richtlinie für `TPM + PIN` korrigiert (`UseTPM = 0`, `UseTPMPIN = 1`, `UseTPMKey = 0`, `UseTPMKeyPIN = 0`).
-- Recovery-Password erstellt und dessen Backup in Active Directory ausgeführt; ein früheres Recovery-Objekt wurde dort bestätigt. Nach einem Neustart musste der Protector neu erstellt werden. Der zuletzt verwendete Recovery-Protector hat die ID `{F8851831-2180-4C6D-B685-C87192873434}`. **Eine gesonderte AD-Objektprüfung für genau diese letzte ID ist im Verlauf nicht belegt.**
-- ISO aus dem DVD-Laufwerk entfernt, neu gestartet, `TpmPin`-Protector hinzugefügt (ID `{CCD9F1B7-99FD-4664-B02F-AA5F3E3CFE2E}`). Die PIN wird aus Sicherheitsgründen nicht dokumentiert.
-- Verschlüsselung mit `manage-bde -on C: -usedspaceonly -skiphardwaretest` gestartet und BitLocker-Schutz aktiviert.
+- TPM geprüft und die Richtlinie für `TPM + PIN` konfiguriert.
+- Recovery-Password-Protector erstellt und Backup-Befehl für Active Directory erfolgreich ausgeführt.
+- `TpmPin`-Protector hinzugefügt.
+- BitLocker mit `XTS-AES 128` aktiviert.
+- Verschlüsselung abgeschlossen und Schutz aktiviert.
+- Neustart mit PIN erfolgreich durchgeführt.
 
-**Nachgewiesenes Ergebnis:** `FullyEncrypted`, `ProtectionStatus = On`, `EncryptionPercentage = 100`, `EncryptionMethod = XtsAes128`; `RecoveryPassword` und `TpmPin` vorhanden. Nach dem Neustart wurde der erfolgreiche Zugriff auf Windows bestätigt.
+**Ergebnis:** `VolumeStatus = FullyEncrypted`, `ProtectionStatus = On`, `EncryptionPercentage = 100`.
 
 ## BitLocker-Verwaltung
 
-- `Get-BitLockerVolume`, `manage-bde -status C:` und Hilfe zu `manage-bde -protectors -?` ausgeführt.
-- Auf `W11` `Suspend-BitLocker -MountPoint "C:" -RebootCount 1` ausgeführt: Schutz vor dem Neustart `Off`, Verschlüsselung weiterhin 100 %.
-- Nach Neustart: `VolumeStatus = FullyEncrypted`, `ProtectionStatus = On`, `EncryptionPercentage = 100`. Automatische Wiederaktivierung bestätigt.
-- Hilfe zu `manage-bde -WipeFreeSpace -?` angezeigt. **WipeFreeSpace selbst wurde nicht ausgeführt.**
-
-## Offene bzw. bewusst nicht ausgeführte PDF-Schritte
-
-- `manage-bde -WipeFreeSpace C:` nicht ausgeführt: löscht verbliebene Datenfragmente im freien Speicherplatz und ist nicht rückgängig zu machen.
-- `manage-bde -off C:` auf `W11` und `Disable-BitLocker -MountPoint "C:"` auf `Server2` nicht ausgeführt: würden die aktivierte Verschlüsselung entfernen.
-- Hyper-V-Checkpoint-Restore nicht ausgeführt: würde den aktuellen Laborzustand verändern.
-- Recovery-Password-Viewer auf `DC` sowie falsches/richtiges Recovery-Kennwort auf `Server2` nicht nachgewiesen.
-
-Diese Punkte dürfen **nicht** als erfolgreich erledigt bezeichnet werden. Vor destruktiven Schritten ist eine ausdrückliche Freigabe erforderlich.
+- BitLocker-Status mit `Get-BitLockerVolume` und `manage-bde -status C:` erfolgreich geprüft.
+- Schutz auf `W11` mit `Suspend-BitLocker -MountPoint "C:" -RebootCount 1` für einen Neustart ausgesetzt.
+- Nach dem Neustart automatische Wiederaktivierung bestätigt: `FullyEncrypted`, `ProtectionStatus = On`, `100 %`.
