@@ -138,15 +138,3 @@ Der Zugriff von `GFNLAB\kk` auf `\\Server1\BCDaten` zeigte alle vier Bitmap-Date
 ## Ergebnis
 
 Die standortübergreifende Dateiverwaltung wurde mit DFS-Namespace, DFS-Replikation, standortbezogenem Zugriff und BranchCache eingerichtet. Die dokumentierten DFS-Tests sowie die BranchCache-Konfiguration waren erfolgreich. Die bestehende Laborumgebung wurde nicht durch ein Checkpoint-Restore zurückgesetzt.
-
-## Screenshots für die Dokumentation
-
-Bis zu fünf aussagekräftige Nachweise können ergänzt werden:
-
-1. Active-Directory-Standorte und Subnetze
-2. DFS-Namespace mit den Ordnerzielen
-3. DFSR-Integritätsbericht für `IT`
-4. DFS-Zugriff aus Hamburg auf `Briefe`
-5. BranchCache-Clientkonfiguration und Zugriff auf `BCDaten`
-
-*Bilddateien und konkrete relative Pfade werden erst nach Auswahl der Screenshots ergänzt.*
