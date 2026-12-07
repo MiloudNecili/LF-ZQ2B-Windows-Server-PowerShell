@@ -2,9 +2,9 @@
 
 ## Umgebung und Ziel
 
-Labor in der Domäne `gfnlab.test` mit Hyper-V-Host, `Server1`, `Server2`, `DC` und `W11`. Grundlage: `Datendeduplizierung_und_Bitlocker.pdf`, Übungen 26.1 bis 26.5. Die Konfiguration erfolgte überwiegend über PowerShell. Ergebnisse sind nur dort als erfolgreich ausgewiesen, wo Konsolenausgaben vorliegen.
+Labor in der Domäne `gfnlab.test` mit Hyper-V-Host, `Server1`, `Server2`, `DC` und `W11`. Grundlage: `Datendeduplizierung_und_Bitlocker.pdf`, . Die Konfiguration erfolgte überwiegend über PowerShell. Ergebnisse sind nur dort als erfolgreich ausgewiesen, wo Konsolenausgaben vorliegen.
 
-## 1. Datendeduplizierung auf Server2 (Übung 26.1)
+## 1. Datendeduplizierung auf Server2
 
 - Auf dem Hyper-V-Host eine dynamische VHDX mit 127 GB erstellt und an `Server2` angeschlossen: `H:\VM\Server2\Festplatte_auf_Server2.vhdx`.
 - Neuer Datenträger als `Disk 1` identifiziert (`RAW`, anfangs `Offline` und `ReadOnly`). Anschließend online geschaltet, initialisiert (GPT), als `E:` mit NTFS formatiert; Label `DedupData`.
@@ -14,7 +14,7 @@ Labor in der Domäne `gfnlab.test` mit Hyper-V-Host, `Server1`, `Server2`, `DC` 
 
 **Nachgewiesenes Ergebnis:** `LastOptimizationResult = 0`, `OptimizedFilesCount = 4`, `OptimizedFilesSavingsRate = 99 %`, `SavedSpace = 255.996.161 Bytes` (ca. 244,14 MiB). Die volumenweite `SavingsRate` betrug 14 %. Diese beiden Prozentsätze beziehen sich auf unterschiedliche Bezugsgrößen.
 
-## 2. BitLocker auf Server2 (Übung 26.2)
+## 2. BitLocker auf Server2
 
 - BitLocker-Feature installiert und erforderlichen Neustart durchgeführt.
 - Zunächst kein TPM vorhanden; Wiederherstellungsrichtlinie eingerichtet und Recovery-Information in Active Directory gesichert.
@@ -31,7 +31,7 @@ Labor in der Domäne `gfnlab.test` mit Hyper-V-Host, `Server1`, `Server2`, `DC` 
 
 **Nicht als abgeschlossen belegt:** Die im PDF geforderten Tests der Entsperrung mit richtigem und falschem Wiederherstellungskennwort sowie die Installation des BitLocker-Recovery-Password-Viewers auf `DC`.
 
-## 3. BitLocker auf W11 (Übung 26.4)
+## 3. BitLocker auf W11
 
 - `W11` über PowerShell Direct vom Hyper-V-Host verwaltet: `Enter-PSSession -VMName W11 -Credential (Get-Credential)`.
 - TPM als vorhanden, aktiviert und bereit bestätigt.
@@ -42,7 +42,7 @@ Labor in der Domäne `gfnlab.test` mit Hyper-V-Host, `Server1`, `Server2`, `DC` 
 
 **Nachgewiesenes Ergebnis:** `FullyEncrypted`, `ProtectionStatus = On`, `EncryptionPercentage = 100`, `EncryptionMethod = XtsAes128`; `RecoveryPassword` und `TpmPin` vorhanden. Nach dem Neustart wurde der erfolgreiche Zugriff auf Windows bestätigt.
 
-## 4. BitLocker-Verwaltung (Übung 26.5)
+## 4. BitLocker-Verwaltung
 
 - `Get-BitLockerVolume`, `manage-bde -status C:` und Hilfe zu `manage-bde -protectors -?` ausgeführt.
 - Auf `W11` `Suspend-BitLocker -MountPoint "C:" -RebootCount 1` ausgeführt: Schutz vor dem Neustart `Off`, Verschlüsselung weiterhin 100 %.
