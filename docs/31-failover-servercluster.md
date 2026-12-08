@@ -59,11 +59,11 @@ Aufbau eines hochverfügbaren Windows-Server-Clusters mit gemeinsamem iSCSI-Spei
 - NLB-Cluster-IP `192.168.1.222`, Betriebsart `Multicast`, DNS-Name `nlb.gfnlab.test`.
 - Hostprioritäten korrigiert: `Server3 = 1`, `Server2 = 2`; `Server2` meldete `Converged` und die Clusterhosts `1, 2`.
 - Client-Affinity der Portregel auf `None` geändert.
-- Im Browser wurden über denselben DNS-Namen die Webseiten von `SERVER2` und `SERVER3` angezeigt.
+- Im Browser wurden über denselben DNS-Namen die Webseiten von `SERVER2` und `SERVER3` angezeigt. Anschließend wurden beide IIS-Startseiten im Apple-inspirierten Design mit unveränderten Texten gestaltet und erneut als Screenshots dokumentiert.
 
-![NLB-Aufruf von SERVER2](../images/nlb-browser-server2.png)
+![NLB-Aufruf von SERVER2](../images/nlb-apple-server2.png)
 
-![NLB-Aufruf von SERVER3](../images/nlb-browser-server3.png)
+![NLB-Aufruf von SERVER3](../images/nlb-apple-server3.png)
 
 ## Geclusterter Dateiserver und Freigabe
 
@@ -87,7 +87,7 @@ Aufbau eines hochverfügbaren Windows-Server-Clusters mit gemeinsamem iSCSI-Spei
 
 ## Abschluss und Abweichungen
 
-- Die drei oben eingebundenen Screenshots dokumentieren NLB und einen früheren Quorum-/CSV-Zustand.
+- Die drei eingebundenen Screenshots dokumentieren die aktualisierten NLB-Webseiten und einen früheren Quorum-/CSV-Zustand.
 - Der laut PDF vorgesehene Prüfpunkt `Tag29` wurde auf ausdrücklichen Wunsch **nicht erstellt**.
 - Keine vollständig fehlerfreie abschließende Cluster-Validierung nachgewiesen.
 - Die Cluster-Netzwerknamen entsprechen den Bezeichnungen der PDF, die IP-Topologie und die zusätzliche Heartbeat-Verbindung entsprechen jedoch der bestehenden Laborumgebung.
