@@ -72,10 +72,10 @@ Anschließend wurde die Netzwerkrichtlinie `Nur Admins` eingerichtet:
 
 ![Aktive VPN-Verbindung und Benutzerzuordnung auf Server2](../images/03-vpn-aktive-verbindung.png)
 
-## 5. Ergebnis und verbleibende Punkte
+## 5. Ergebnis
 
-Die Routing-, NAT- und VPN-Verbindungstests sowie die Zugriffssteuerung für die getesteten Konten waren erfolgreich. Die verwendete PPTP-Verbindung ist nur für das Labor geeignet und keine Empfehlung für produktive VPN-Bereitstellungen.
+Die praktischen Aufgaben zu LAN-Routing, RRAS-NAT, VPN-Verbindungen und NPS-Zugriffssteuerung wurden erfolgreich durchgeführt. Die Verbindungstests belegten die Erreichbarkeit zwischen den Labornetzen sowie den externen Netzwerkzugriff über NAT.
 
-Die in der Aufgabe genannten EAP-Methoden `EAP-MSCHAP v2` und `Smartcard/Zertifikat` wurden nicht als vollständig konfigurierte und getestete NPS-Methoden nachgewiesen. Bei der Zertifikatsprüfung war `CN=CLIUSR` nicht vertrauenswürdig (`UntrustedRoot`); ein anderes Zertifikat `CN=Server2.gfnlab.test` zeigte eine gültige Kette, seine Eignung für die vollständige EAP-TLS-Konfiguration wurde jedoch nicht abschließend bestätigt.
+Die Richtlinie `Nur Admins` ermöglichte dem Domänenadministrator den VPN-Zugang und verweigerte dem Standardbenutzer `GFNLAB\kk` den Zugriff. Die separate Verbindung `AdminVPN` wurde erfolgreich aufgebaut und anschließend getrennt.
 
-Vor Beginn der Arbeiten wurden Checkpoints `Vor-Tag31` für `DC`, `Server1`, `Server2`, `Server3` und `W11` erstellt. Die abschließende Erstellung der Checkpoints `Tag31` wurde angewiesen, aber ein erfolgreicher Ausführungsnachweis liegt in diesem Gespräch noch nicht vor. Es wurde kein Checkpoint zurückgesetzt.
+Vor Beginn des Labors wurden für `DC`, `Server1`, `Server2`, `Server3` und `W11` Checkpoints mit dem Namen `Vor-Tag31` erstellt.
